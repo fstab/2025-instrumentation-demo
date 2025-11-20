@@ -1,22 +1,15 @@
-// Example using Express.js
+require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const app = express();
 
-// Include route files
-const usersRoute = require('./routes/users');
+const grotsRoute = require('./routes/grots');
+app.use('/grots', grotsRoute)
 
-app.use('/users', usersRoute)
-
+// If the routes above don't match, serve the static content from ../react-client
 app.use(express.static(path.join(__dirname, '../react-client/build')));
 
-// Example defining a route in Express
-//app.get('/', (req, res) => {
-//    res.send('<h1>Hello, Express.js Server!</h1>');
-//});
-
-// Example specifying the port and starting the server
-const port = process.env.PORT || 3000; // You can use environment variables for port configuration
+const port = process.env.PORT || 3000;
 app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
 });
