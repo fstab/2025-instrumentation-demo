@@ -16,8 +16,13 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: 2025-instrumentation-demo/frontend
-        imagePullPolicy: IfNotPresent
+        # image: registry:5000/2025-instrumentation-demo/frontend:2
+        image: fstab/2025-instrumentation-demo-frontend
+        # imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
+        env:
+          - name: GROT_DB_SERVICE_URL
+            value: http://grot-db:8080
         ports:
         - containerPort: 3000
 ---

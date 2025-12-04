@@ -16,8 +16,13 @@ spec:
     spec:
       containers:
       - name: grot-db
-        image: 2025-instrumentation-demo/grot-db
-        imagePullPolicy: IfNotPresent
+        # image: registry:5000/2025-instrumentation-demo/grot-db:5
+        image: fstab/2025-instrumentation-demo-grot-db
+        # imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
+        env:
+        - name: MYSQL_HOST
+          value: mysql
         ports:
         - containerPort: 8080
 ---

@@ -16,7 +16,10 @@ spec:
     spec:
       containers:
       - name: mysql
-        image: 2025-instrumentation-demo/database
+        # image: registry:5000/2025-instrumentation-demo/database
+        image: fstab/2025-instrumentation-demo-database
+        # image: 2025-instrumentation-demo/database
+        # image: 192.168.39.221:5000/2025-instrumentation-demo/database
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3306

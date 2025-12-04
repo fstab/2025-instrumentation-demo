@@ -5,7 +5,7 @@ const router = express.Router();
 // Define a route
 router.get('/', (req, res) => {
     axios.get(process.env.GROT_DB_SERVICE_URL + '/grots')
-       .then(response => res.json(response.data));
+       .then(response => { console.log("called " + process.env.GROT_DB_SERVICE_URL + ", got HTTP " + response.status); console.log(response.data + "\n"); res.json(response.data) } );
        //.catch(err => res.secn(err));
 });
 

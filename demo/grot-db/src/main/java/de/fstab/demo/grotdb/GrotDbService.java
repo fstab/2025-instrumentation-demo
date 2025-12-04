@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @SpringBootApplication
 @Controller
 public class GrotDbService {
@@ -22,7 +25,11 @@ public class GrotDbService {
 
     @GetMapping(path = "/grots")
     public @ResponseBody Iterable<Grot> getAllGrots() {
-        return grotRepository.findAll();
+        Iterable<Grot> result = grotRepository.findAll();
+        List<Grot> resultList = new ArrayList<>();
+        result.forEach(resultList::add);
+        System.out.println("DB query for all grots yields " + resultList.size() + " results.");
+        return resultList;
     }
 
     // This will throw HTTP 500 if the name already exists.
